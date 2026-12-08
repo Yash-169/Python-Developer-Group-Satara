@@ -58,8 +58,8 @@
             <li><a href="#topics">Topics</a></li>
             <li><a href="#meetups">Meetups</a></li>
             <li><a href="#organizers">Organizers</a></li>
+            <li><button type="button" class="nav-option" data-join-trigger>Join community</button></li>
           </ul>
-          <a class="btn btn-primary btn-sm" href="#meetups" data-link="join">Join community</a>
         </nav>
       </div>
     </header>
@@ -279,6 +279,46 @@
         </div>
       </div>
     </footer>
+
+    <dialog class="join-modal" aria-labelledby="join-modal-title" data-join-modal>
+      <div class="join-modal-card">
+        <div class="join-modal-header">
+          <div>
+            <h2 id="join-modal-title">Join PDG Satara</h2>
+            <p class="join-modal-sub">Connect with our community across platforms:</p>
+          </div>
+          <button type="button" class="modal-close" aria-label="Close popup" data-join-close>&times;</button>
+        </div>
+
+        <div class="social-links-grid">
+          <button type="button" class="social-link-item" data-social="linkedin">
+            <span class="social-name">LinkedIn</span>
+            <span class="social-action">Open &rarr;</span>
+          </button>
+          <button type="button" class="social-link-item" data-social="whatsapp">
+            <span class="social-name">WhatsApp</span>
+            <span class="social-action">Open &rarr;</span>
+          </button>
+          <button type="button" class="social-link-item" data-social="instagram">
+            <span class="social-name">Instagram</span>
+            <span class="social-action">Open &rarr;</span>
+          </button>
+          <button type="button" class="social-link-item" data-social="luma">
+            <span class="social-name">Luma</span>
+            <span class="social-action">Open &rarr;</span>
+          </button>
+          <button type="button" class="social-link-item" data-social="x">
+            <span class="social-name">X</span>
+            <span class="social-action">Open &rarr;</span>
+          </button>
+        </div>
+
+        <div class="working-notice" role="status" aria-live="polite" hidden data-working-notice>
+          <span>The core team is working on this. Please visit later.</span>
+          <button type="button" class="working-notice-close" aria-label="Dismiss notice" data-notice-close>&times;</button>
+        </div>
+      </div>
+    </dialog>
 
     <script type="module" src="./app.js"></script>
   </body>

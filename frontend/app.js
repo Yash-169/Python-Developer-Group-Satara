@@ -1,4 +1,4 @@
-import { community, links, nextMeetup, organizers, faq } from "./data/community.js";
+import { community, links, socialLinks, nextMeetup, organizers, faq } from "./data/community.js";
 
 /**
  * Validate and normalize an external or mailto URL.
@@ -251,7 +251,7 @@ function initMobileNav() {
 }
 
 function initHeaderClickState() {
-  const navOptions = document.querySelectorAll(".nav-list a");
+  const navOptions = document.querySelectorAll(".nav-list a, .nav-list .nav-option");
   if (!navOptions.length) {
     return;
   }
@@ -264,6 +264,87 @@ function initHeaderClickState() {
   });
 }
 
+function initJoinModal() {
+  const trigger = document.querySelector("[data-join-trigger]");
+  const modal = document.querySelector("[data-join-modal]");
+  const closeBtn = document.querySelector("[data-join-close]");
+  const notice = document.querySelector("[data-working-notice]");
+  const noticeClose = document.querySelector("[data-notice-close]");
+  const navToggle = document.querySelector("[data-nav-toggle]");
+  const nav = document.querySelector("[data-nav]");
+
+  if (!trigger || !modal) {
+    return;
+  }
+
+  let hideTimer = null;
+
+  const hideNotice = () => {
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
+    if (notice) {
+      notice.hidden = true;
+    }
+  };
+
+  const showNotice = () => {
+    if (!notice) {
+      return;
+    }
+    notice.hidden = false;
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+    }
+    hideTimer = setTimeout(() => {
+      notice.hidden = true;
+      hideTimer = null;
+    }, 4000);
+  };
+
+  trigger.addEventListener("click", () => {
+    if (nav && navToggle) {
+      navToggle.setAttribute("aria-expanded", "false");
+      nav.removeAttribute("data-open");
+    }
+    hideNotice();
+    if (typeof modal.showModal === "function") {
+      modal.showModal();
+    }
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      hideNotice();
+      modal.close();
+    });
+  }
+
+  if (noticeClose) {
+    noticeClose.addEventListener("click", hideNotice);
+  }
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      hideNotice();
+      modal.close();
+    }
+  });
+
+  modal.querySelectorAll("[data-social]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const platform = btn.getAttribute("data-social");
+      const safeUrl = sanitizeUrl(platform ? socialLinks[platform] : "");
+      if (safeUrl && safeUrl.startsWith("https:")) {
+        window.open(safeUrl, "_blank", "noopener,noreferrer");
+        return;
+      }
+      showNotice();
+    });
+  });
+}
+
 if (typeof document !== "undefined") {
   hydrateCommunity();
   hydrateLinks();
@@ -272,4 +353,5 @@ if (typeof document !== "undefined") {
   hydrateFaq();
   initMobileNav();
   initHeaderClickState();
+  initJoinModal();
 }

@@ -18,6 +18,14 @@ export const links = {
   email: ""
 };
 
+export const socialLinks = {
+  linkedin: "",
+  whatsapp: "",
+  instagram: "",
+  luma: "",
+  x: ""
+};
+
 export const nextMeetup = {
   status: "tba", // "tba" | "scheduled"
   title: "Inaugural meetup — date TBA",
