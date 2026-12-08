@@ -250,6 +250,20 @@ function initMobileNav() {
   });
 }
 
+function initHeaderClickState() {
+  const navOptions = document.querySelectorAll(".nav-list a");
+  if (!navOptions.length) {
+    return;
+  }
+
+  navOptions.forEach((option) => {
+    option.addEventListener("click", () => {
+      navOptions.forEach((item) => item.removeAttribute("data-active"));
+      option.setAttribute("data-active", "true");
+    });
+  });
+}
+
 if (typeof document !== "undefined") {
   hydrateCommunity();
   hydrateLinks();
@@ -257,4 +271,5 @@ if (typeof document !== "undefined") {
   hydrateOrganizers();
   hydrateFaq();
   initMobileNav();
+  initHeaderClickState();
 }

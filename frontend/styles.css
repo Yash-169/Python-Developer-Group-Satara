@@ -1,16 +1,16 @@
 :root {
-  --bg: #ffffff;
-  --surface: #f6f7f9;
-  --surface-strong: #eceff4;
-  --ink: #111318;
-  --ink-muted: #4b5563;
-  --border: #e5e7eb;
+  --bg: #faf9f5;
+  --surface: #f2f0e8;
+  --surface-strong: #e8e5db;
+  --ink: #141413;
+  --ink-muted: #5c5b55;
+  --border: #e4e2d8;
   --accent: #2b5b84;
   --accent-hover: #214666;
   --accent-soft: #eef4fa;
-  --radius: 12px;
+  --radius: 14px;
   --max-width: 1080px;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Google Sans", "Roboto", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -157,19 +157,28 @@ code {
 /* Header & Navigation */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 1rem;
   z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  pointer-events: none;
 }
 
 .header-inner {
+  pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 4rem;
+  gap: 2rem;
+  width: min(100%, 880px);
+  min-height: 3.65rem;
+  margin-inline: auto;
+  padding: 0.5rem 0.75rem 0.5rem 1.35rem;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 30px rgba(20, 20, 19, 0.06), 0 1px 2px rgba(20, 20, 19, 0.04);
 }
 
 .brand {
@@ -179,7 +188,8 @@ code {
   color: var(--ink);
   text-decoration: none;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  min-width: 0;
 }
 
 .brand:hover {
@@ -192,6 +202,9 @@ code {
 
 .brand-name {
   font-size: 0.98rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .site-nav {
@@ -200,15 +213,37 @@ code {
   gap: 1.25rem;
 }
 
-.site-nav a:not(.btn) {
-  color: var(--ink-muted);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 500;
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
-.site-nav a:not(.btn):hover {
+.nav-list a {
+  display: inline-block;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-list a:hover {
   color: var(--ink);
+  background-color: rgba(20, 20, 19, 0.06);
+}
+
+.nav-list a[data-active="true"],
+.nav-list a[data-active="true"]:hover {
+  background-color: #141413;
+  color: #ffffff;
 }
 
 .nav-toggle {
@@ -508,6 +543,13 @@ a[aria-disabled="true"]:not(.btn) {
 
 /* Mobile navigation */
 @media (max-width: 767px) {
+  .header-inner {
+    width: 100%;
+    justify-content: space-between;
+    position: relative;
+    padding: 0.45rem 0.75rem 0.45rem 1rem;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
@@ -515,18 +557,29 @@ a[aria-disabled="true"]:not(.btn) {
   .site-nav {
     display: none;
     position: absolute;
-    top: 100%;
+    top: calc(100% + 0.5rem);
     left: 0;
     right: 0;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
-    padding: 1rem clamp(1rem, 3vw, 2rem) 1.25rem;
-    background: var(--bg);
-    border-bottom: 1px solid var(--border);
+    gap: 1rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 12px 32px rgba(20, 20, 19, 0.08);
   }
 
   .site-nav[data-open="true"] {
     display: flex;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    width: 100%;
   }
 }
