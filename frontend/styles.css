@@ -344,6 +344,34 @@ a[aria-disabled="true"]:not(.btn) {
 }
 
 /* Hero */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .hero-grid {
+    grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+.hero-logo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-logo {
+  width: min(100%, 300px);
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.06);
+}
+
 .eyebrow {
   font-size: 0.875rem;
   font-weight: 600;
