@@ -41,7 +41,7 @@ export const organizers = [
     name: "Yash Gogawale",
     role: "Organizer",
     bio: "Coordinating Satara's first Python sessions, speaker slots, and beginner-friendly code reviews.",
-    url: "https://www.linkedin.com/in/yash-gogawale-iitj-tech/"
+    url: ""
   },
   {
     name: "Aryan Choudhari",
@@ -50,9 +50,9 @@ export const organizers = [
     url: ""
   },
   {
-    name: "Co-Organizer (TBA)",
+    name: "Tanmay Damre",
     role: "Co-Organizer",
-    bio: "Assigning a new co-organizer for this position to help coordinate Satara community events.",
+    bio: "Helping coordinate community sessions, logistics, and developer engagement in Satara.",
     url: ""
   }
 ];

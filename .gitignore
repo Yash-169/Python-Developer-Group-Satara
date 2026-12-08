@@ -2,3 +2,4 @@
 .vercel
 node_modules/
 *.log
+frontend/data/organizer-links.js

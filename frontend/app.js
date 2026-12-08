@@ -154,7 +154,35 @@ function hydrateMeetup() {
   }
 }
 
-function createLinkedInIcon() {
+const SOCIAL_PLATFORMS = [
+  {
+    key: "linkedin",
+    label: "LinkedIn",
+    path: "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
+  },
+  {
+    key: "x",
+    label: "X",
+    path: "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+  },
+  {
+    key: "googleDev",
+    label: "Google Developer Profile",
+    path: "M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 3.2a6.8 6.8 0 0 1 4.46 1.67l-1.82 1.82A4.25 4.25 0 0 0 7.75 12a4.25 4.25 0 0 0 7.72 2.46H12v-2.4h6.45a7.3 7.3 0 0 1 .15 1.44A6.8 6.8 0 1 1 12 5.2z"
+  },
+  {
+    key: "email",
+    label: "Email",
+    path: "M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"
+  },
+  {
+    key: "instagram",
+    label: "Instagram",
+    path: "M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"
+  }
+];
+
+function createSocialIcon(pathData) {
   const svgNs = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNs, "svg");
   svg.setAttribute("width", "16");
@@ -164,24 +192,32 @@ function createLinkedInIcon() {
   svg.setAttribute("aria-hidden", "true");
 
   const path = document.createElementNS(svgNs, "path");
-  path.setAttribute(
-    "d",
-    "M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"
-  );
+  path.setAttribute("d", pathData);
   svg.appendChild(path);
   return svg;
 }
 
-function hydrateOrganizers() {
+async function loadOrganizerLinks() {
+  try {
+    const mod = await import("./data/organizer-links.js");
+    return mod.organizerLinks || {};
+  } catch {
+    return {};
+  }
+}
+
+async function hydrateOrganizers() {
   const container = document.querySelector("[data-organizers]");
   if (!container) {
     return;
   }
 
+  const extraLinks = await loadOrganizerLinks();
   container.textContent = "";
+
   for (const person of organizers) {
     const card = document.createElement("article");
-    card.className = "card";
+    card.className = "card organizer-card";
 
     const name = document.createElement("h4");
     name.textContent = person.name;
@@ -196,23 +232,39 @@ function hydrateOrganizers() {
     bio.textContent = person.bio;
     card.appendChild(bio);
 
-    const safeUrl = sanitizeUrl(person.url);
-    if (safeUrl) {
+    const personLinks = extraLinks[person.name] || {};
+    const socialRow = document.createElement("div");
+    socialRow.className = "organizer-social-row";
+
+    for (const platform of SOCIAL_PLATFORMS) {
+      const safeUrl = sanitizeUrl(personLinks[platform.key]);
+      if (!safeUrl) {
+        continue;
+      }
       const link = document.createElement("a");
-      if (safeUrl.includes("linkedin.com")) {
-        link.className = "organizer-social-link";
-        link.setAttribute("aria-label", `${person.name} on LinkedIn`);
-        link.setAttribute("title", `${person.name} on LinkedIn`);
-        link.appendChild(createLinkedInIcon());
-        link.setAttribute("href", safeUrl);
+      link.className = "organizer-social-link";
+      link.setAttribute("aria-label", `${person.name} — ${platform.label}`);
+      link.setAttribute("title", platform.label);
+      link.appendChild(createSocialIcon(platform.path));
+      link.setAttribute("href", safeUrl);
+      if (safeUrl.startsWith("https:")) {
         link.setAttribute("target", "_blank");
         link.setAttribute("rel", "noopener noreferrer");
-      } else {
+      }
+      socialRow.appendChild(link);
+    }
+
+    if (socialRow.childElementCount > 0) {
+      card.appendChild(socialRow);
+    } else {
+      const safeUrl = sanitizeUrl(person.url);
+      if (safeUrl) {
+        const link = document.createElement("a");
         link.className = "organizer-link";
         link.textContent = "Profile";
         applySafeLink(link, safeUrl);
+        card.appendChild(link);
       }
-      card.appendChild(link);
     }
 
     container.appendChild(card);
