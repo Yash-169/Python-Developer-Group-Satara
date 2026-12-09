@@ -7,7 +7,10 @@ export const organizerLinks = {
     instagram: "https://www.instagram.com/yash__1609_/"
   },
   "Aryan Choudhari": {
-    linkedin: "https://www.linkedin.com/in/aryanchoudhariai/"
+    linkedin: "https://www.linkedin.com/in/aryanchoudhariai/",
+    x: "https://x.com/TheAryanC",
+    email: "mailto:aryanchoudhari2025@gmail.com",
+    instagram: "https://www.instagram.com/aaryan027_?lqvp=MmZlcXV5bHozZ3Rp"
   },
   "Tanmay Damre": {
     linkedin:
