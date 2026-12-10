@@ -10,7 +10,7 @@ export const community = {
 };
 
 export const links = {
-  join: "",
+  join: "https://chat.whatsapp.com/FjQxkfcsbsZ8tj4fOYLd5F",
   submitTalk: "",
   hostVenue: "",
   codeOfConduct: "",
@@ -21,7 +21,7 @@ export const links = {
 export const socialLinks = {
   linkedin:
     "https://www.linkedin.com/company/python-developer-group-pdg-satara/about/?viewAsMember=true",
-  whatsapp: "",
+  whatsapp: "https://chat.whatsapp.com/FjQxkfcsbsZ8tj4fOYLd5F",
   instagram: "https://www.instagram.com/pdgsatara?avpt=cHphZDBoOGQ3OXRi",
   luma: "",
   x: "https://x.com/pdgsatara"
