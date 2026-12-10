@@ -345,7 +345,7 @@ function initHeaderClickState() {
 }
 
 function initJoinModal() {
-  const trigger = document.querySelector("[data-join-trigger]");
+  const triggers = document.querySelectorAll("[data-join-trigger]");
   const modal = document.querySelector("[data-join-modal]");
   const closeBtn = document.querySelector("[data-join-close]");
   const notice = document.querySelector("[data-working-notice]");
@@ -353,7 +353,7 @@ function initJoinModal() {
   const navToggle = document.querySelector("[data-nav-toggle]");
   const nav = document.querySelector("[data-nav]");
 
-  if (!trigger || !modal) {
+  if (!triggers.length || !modal) {
     return;
   }
 
@@ -383,15 +383,17 @@ function initJoinModal() {
     }, 4000);
   };
 
-  trigger.addEventListener("click", () => {
-    if (nav && navToggle) {
-      navToggle.setAttribute("aria-expanded", "false");
-      nav.removeAttribute("data-open");
-    }
-    hideNotice();
-    if (typeof modal.showModal === "function") {
-      modal.showModal();
-    }
+  triggers.forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      if (nav && navToggle) {
+        navToggle.setAttribute("aria-expanded", "false");
+        nav.removeAttribute("data-open");
+      }
+      hideNotice();
+      if (typeof modal.showModal === "function") {
+        modal.showModal();
+      }
+    });
   });
 
   if (closeBtn) {
@@ -417,6 +419,7 @@ function initJoinModal() {
       const platform = btn.getAttribute("data-social");
       const safeUrl = sanitizeUrl(platform ? socialLinks[platform] : "");
       if (safeUrl && safeUrl.startsWith("https:")) {
+        hideNotice();
         window.open(safeUrl, "_blank", "noopener,noreferrer");
         return;
       }

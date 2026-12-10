@@ -19,11 +19,12 @@ export const links = {
 };
 
 export const socialLinks = {
-  linkedin: "",
+  linkedin:
+    "https://www.linkedin.com/company/python-developer-group-pdg-satara/about/?viewAsMember=true",
   whatsapp: "",
-  instagram: "",
+  instagram: "https://www.instagram.com/pdgsatara?avpt=cHphZDBoOGQ3OXRi",
   luma: "",
-  x: ""
+  x: "https://x.com/pdgsatara"
 };
 
 export const nextMeetup = {
