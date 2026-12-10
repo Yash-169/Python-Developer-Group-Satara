@@ -6,7 +6,7 @@ export const community = {
   country: "India",
   tagline: "Practical Python meetups for students and working developers in Satara.",
   independentNotice:
-    "Independent local developer group. Not affiliated with, endorsed by, or officially listed by the Python Software Foundation unless explicitly stated."
+    "Community-led local developer group, officially listed on the Python Wiki Local User Groups directory (wiki.python.org)."
 };
 
 export const links = {
@@ -76,6 +76,8 @@ export const faq = [
   {
     question: "Is PDG Satara an official Python Software Foundation group?",
     answer:
-      "No. Treat this page as an independent local group unless an official listing or grant notice is explicitly linked."
+      "PDG Satara is officially listed under the India section on the Python Wiki Local User Groups directory.",
+    linkUrl: "https://wiki.python.org/python/community/LocalUserGroups.html",
+    linkLabel: "View official listing on wiki.python.org"
   }
 ];

@@ -288,6 +288,14 @@ function hydrateFaq() {
 
     const answer = document.createElement("p");
     answer.textContent = item.answer;
+    const safeLink = sanitizeUrl(item.linkUrl);
+    if (safeLink) {
+      answer.appendChild(document.createTextNode(" "));
+      const link = document.createElement("a");
+      link.textContent = item.linkLabel || safeLink;
+      applySafeLink(link, safeLink);
+      answer.appendChild(link);
+    }
     details.appendChild(answer);
 
     container.appendChild(details);
