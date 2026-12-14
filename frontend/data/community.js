@@ -45,15 +45,21 @@ export const organizers = [
     url: ""
   },
   {
-    name: "Aryan Choudhari",
+    name: "Shravan Shidruk",
     role: "Co-Organizer",
-    bio: "Supporting session planning, local developer outreach, and hands-on Python workshops in Satara.",
+    bio: "Contributing to Python community initiatives, technical sessions, and developer outreach in Satara.",
     url: ""
   },
   {
     name: "Tanmay Damre",
     role: "Co-Organizer",
     bio: "Helping coordinate community sessions, logistics, and developer engagement in Satara.",
+    url: ""
+  },
+  {
+    name: "Aryan Choudhari",
+    role: "Co-Organizer",
+    bio: "Supporting session planning, local developer outreach, and hands-on Python workshops in Satara.",
     url: ""
   }
 ];
