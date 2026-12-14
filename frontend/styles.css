@@ -9,7 +9,7 @@
   --accent-hover: #214666;
   --accent-soft: #eef4fa;
   --radius: 14px;
-  --max-width: 1080px;
+  --max-width: 1440px;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Google Sans", "Roboto", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -89,7 +89,7 @@ a:hover {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-inline: clamp(20px, 4vw, 56px);
 }
 
 .measure {
@@ -476,16 +476,28 @@ a[aria-disabled="true"]:not(.btn) {
 }
 
 .organizers-section {
+  position: relative;
+  overflow: hidden;
   margin-bottom: 1.5rem;
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: 26px;
-  background: linear-gradient(145deg, #1e64a8 0%, #3892d6 45%, #5ac8fa 100%);
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 18%, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 50% 45% at 88% 22%, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0) 68%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0) 75%),
+    linear-gradient(145deg, #1e64a8 0%, #3892d6 45%, #5ac8fa 100%);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
   box-shadow: 0 12px 36px rgba(30, 100, 168, 0.18);
 }
 
+.organizers-section > * {
+  position: relative;
+  z-index: 1;
+}
+
 .organizers-section > h3 {
   color: #ffffff;
+  font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
@@ -527,9 +539,9 @@ a[aria-disabled="true"]:not(.btn) {
   min-height: 240px;
   padding: 1.35rem;
   background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 22px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
   transition: transform 0.25s ease, background 0.25s ease;
@@ -542,34 +554,43 @@ a[aria-disabled="true"]:not(.btn) {
 
 .organizers-section .organizer-card h4 {
   color: #ffffff;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .organizers-section .organizer-card .role {
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 500;
+  align-self: flex-start;
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.16);
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .organizers-section .organizer-card p:not(.role) {
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.925rem;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9375rem;
+  font-weight: 400;
   line-height: 1.5;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .organizers-section .organizer-social-link {
   background-color: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.32);
   color: #ffffff;
 }
 
 .organizers-section .organizer-social-link:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: #1e64a8;
+  background-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #ffffff;
 }
 
 .examples {
