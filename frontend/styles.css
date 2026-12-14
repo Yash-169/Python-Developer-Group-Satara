@@ -477,14 +477,22 @@ a[aria-disabled="true"]:not(.btn) {
 
 .organizers-section {
   margin-bottom: 1.5rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border-radius: 26px;
+  background: linear-gradient(145deg, #1e64a8 0%, #3892d6 45%, #5ac8fa 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  box-shadow: 0 12px 36px rgba(30, 100, 168, 0.18);
 }
 
-.organizer-card {
-  display: flex;
-  flex-direction: column;
+.organizers-section > h3 {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1.15rem;
 }
 
-.organizer-social-row {
+.organizers-section .organizer-social-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -511,6 +519,57 @@ a[aria-disabled="true"]:not(.btn) {
 
 .section-alt .card {
   background: var(--bg);
+}
+
+.organizers-section .organizer-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+  padding: 1.35rem;
+  background: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.organizers-section .organizer-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.organizers-section .organizer-card h4 {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.organizers-section .organizer-card .role {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.organizers-section .organizer-card p:not(.role) {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.925rem;
+  line-height: 1.5;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.organizers-section .organizer-social-link {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.organizers-section .organizer-social-link:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #1e64a8;
 }
 
 .examples {
