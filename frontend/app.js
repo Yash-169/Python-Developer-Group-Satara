@@ -216,6 +216,15 @@ async function loadOrganizerLinks() {
   }
 }
 
+function getInitials(fullName) {
+  return String(fullName || "")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() || "")
+    .join("");
+}
+
 async function hydrateOrganizers() {
   const container = document.querySelector("[data-organizers]");
   if (!container) {
@@ -227,18 +236,32 @@ async function hydrateOrganizers() {
 
   for (const person of organizers) {
     const card = document.createElement("article");
-    card.className = "card organizer-card";
+    card.className = "organizer-card";
 
+    const top = document.createElement("div");
+    top.className = "org-card-top";
+
+    const avatar = document.createElement("span");
+    avatar.className = "org-avatar";
+    avatar.setAttribute("aria-hidden", "true");
+    avatar.textContent = getInitials(person.name);
+    top.appendChild(avatar);
+
+    const meta = document.createElement("div");
     const name = document.createElement("h4");
     name.textContent = person.name;
-    card.appendChild(name);
+    meta.appendChild(name);
 
     const role = document.createElement("p");
     role.className = "role";
     role.textContent = person.role;
-    card.appendChild(role);
+    meta.appendChild(role);
+
+    top.appendChild(meta);
+    card.appendChild(top);
 
     const bio = document.createElement("p");
+    bio.className = "org-bio";
     bio.textContent = person.bio;
     card.appendChild(bio);
 
