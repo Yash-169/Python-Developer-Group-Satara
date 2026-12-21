@@ -333,6 +333,7 @@ async function hydrateOrganizers(filter = "all") {
     }
 
     container.appendChild(card);
+    bindTiltElement(card, 7);
   }
 }
 
@@ -630,6 +631,59 @@ function initScrollReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
+function bindTiltElement(el, maxTilt = 7) {
+  if (!el || el.dataset.tiltBound === "true") {
+    return;
+  }
+  const canTilt =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!canTilt) {
+    return;
+  }
+
+  el.dataset.tiltBound = "true";
+  if (!el.classList.contains("hero-logo")) {
+    el.classList.add("tilt-card");
+  }
+
+  el.addEventListener("pointermove", (event) => {
+    const rect = el.getBoundingClientRect();
+    if (!rect.width || !rect.height) {
+      return;
+    }
+    const x = (event.clientX - rect.left) / rect.width;
+    const y = (event.clientY - rect.top) / rect.height;
+    const rx = ((0.5 - y) * maxTilt * 2).toFixed(2);
+    const ry = ((x - 0.5) * maxTilt * 2).toFixed(2);
+
+    el.style.setProperty("--rx", `${rx}deg`);
+    el.style.setProperty("--ry", `${ry}deg`);
+    el.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+    el.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+  });
+
+  el.addEventListener("pointerleave", () => {
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+  });
+}
+
+function init3DTilt() {
+  const heroLogo = document.querySelector(".hero-logo");
+  if (heroLogo) {
+    bindTiltElement(heroLogo, 10);
+  }
+
+  const cards = document.querySelectorAll(
+    "#topics .card, #speak-host .card, .meetup-card, #organizers .organizer-card"
+  );
+  cards.forEach((card) => bindTiltElement(card, 7));
+}
+
 if (typeof document !== "undefined") {
   hydrateCommunity();
   hydrateLinks();
@@ -642,4 +696,5 @@ if (typeof document !== "undefined") {
   initJoinModal();
   initScrollSpy();
   initScrollReveal();
+  init3DTilt();
 }
