@@ -207,49 +207,51 @@
         <div class="container">
           <div class="org-showcase">
             <div class="org-showcase-inner">
-              <div class="org-header">
-                <div class="org-eyebrow-row">
-                  <span class="org-eyebrow-icon" aria-hidden="true">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                      <circle cx="9" cy="7" r="4" />
-                      <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                      <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                    </svg>
-                  </span>
-                  <span class="org-eyebrow-label">Organizers</span>
+              <div class="org-top-bar">
+                <div class="org-header">
+                  <div class="org-eyebrow-row">
+                    <span class="org-eyebrow-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                      </svg>
+                    </span>
+                    <span class="org-eyebrow-label" data-org-eyebrow>All Members</span>
+                  </div>
+                  <h2 data-org-heading>All Members</h2>
+                  <p class="org-lead measure" data-org-lead>
+                    Organizers, leads, and core members coordinating Satara’s Python meetups,
+                    speaker sessions, and community outreach.
+                  </p>
                 </div>
-                <h2>Organizers</h2>
-                <p class="org-lead measure">
-                  Local maintainers coordinating Satara’s Python meetups, speaker sessions, and a
-                  welcoming room for every developer.
-                </p>
-              </div>
 
-              <nav class="org-filter-bar" aria-label="Filter team members" data-org-filter-nav>
-                <ul class="org-filter-list">
-                  <li>
-                    <button type="button" class="org-filter-option" data-org-filter="all" data-active="true">
-                      All
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" class="org-filter-option" data-org-filter="organizers">
-                      Organizers
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" class="org-filter-option" data-org-filter="leads">
-                      Leads
-                    </button>
-                  </li>
-                  <li>
-                    <button type="button" class="org-filter-option" data-org-filter="core">
-                      Core Members
-                    </button>
-                  </li>
-                </ul>
-              </nav>
+                <nav class="org-filter-bar" aria-label="Filter team members" data-org-filter-nav>
+                  <ul class="org-filter-list">
+                    <li>
+                      <button type="button" class="org-filter-option" data-org-filter="all" data-active="true">
+                        All
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="org-filter-option" data-org-filter="leads">
+                        Leads
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="org-filter-option" data-org-filter="organizers">
+                        Organizers
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="org-filter-option" data-org-filter="core">
+                        Core Members
+                      </button>
+                    </li>
+                  </ul>
+                </nav>
+              </div>
 
               <div class="org-grid" data-organizers>
                 <article class="organizer-card">

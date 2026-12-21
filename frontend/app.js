@@ -501,6 +501,46 @@ function initJoinModal() {
   });
 }
 
+const ORG_FILTER_COPY = {
+  all: {
+    eyebrow: "All Members",
+    heading: "All Members",
+    lead: "Organizers, leads, and core members coordinating Satara’s Python meetups, speaker sessions, and community outreach."
+  },
+  leads: {
+    eyebrow: "Leads",
+    heading: "Leads",
+    lead: "Track and initiative leads guiding Python sessions, workshops, and technical programs in Satara."
+  },
+  organizers: {
+    eyebrow: "Organizers",
+    heading: "Organizers",
+    lead: "Local maintainers coordinating Satara’s Python meetups, speaker sessions, and a welcoming room for every developer."
+  },
+  core: {
+    eyebrow: "Core Members",
+    heading: "Core Members",
+    lead: "Active core contributors helping run logistics, community outreach, and developer sessions in Satara."
+  }
+};
+
+function updateOrganizerHeader(filter) {
+  const copy = ORG_FILTER_COPY[filter] || ORG_FILTER_COPY.all;
+  const eyebrowEl = document.querySelector("[data-org-eyebrow]");
+  const headingEl = document.querySelector("[data-org-heading]");
+  const leadEl = document.querySelector("[data-org-lead]");
+
+  if (eyebrowEl) {
+    eyebrowEl.textContent = copy.eyebrow;
+  }
+  if (headingEl) {
+    headingEl.textContent = copy.heading;
+  }
+  if (leadEl) {
+    leadEl.textContent = copy.lead;
+  }
+}
+
 function initOrganizerFilterNav() {
   const nav = document.querySelector("[data-org-filter-nav]");
   if (!nav) {
@@ -513,6 +553,7 @@ function initOrganizerFilterNav() {
       options.forEach((item) => item.removeAttribute("data-active"));
       option.setAttribute("data-active", "true");
       const filter = option.getAttribute("data-org-filter") || "all";
+      updateOrganizerHeader(filter);
       hydrateOrganizers(filter);
     });
   });
