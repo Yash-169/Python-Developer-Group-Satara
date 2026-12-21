@@ -394,6 +394,67 @@ a[aria-disabled="true"]:not(.btn) {
   box-shadow: 0 32px 70px rgba(43, 91, 132, 0.24), 0 8px 20px rgba(20, 20, 19, 0.1);
 }
 
+.hero-gradient-text {
+  background: linear-gradient(120deg, #1e64a8 0%, #2b5b84 35%, #38bdf8 65%, #d99b16 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: heroShimmer 6s ease-in-out infinite;
+}
+
+@keyframes heroShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content > h1 {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both;
+}
+
+.hero-content > .eyebrow {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.hero-content > .hero-lead {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-content > .hero-actions {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.hero-content > .facts-strip {
+  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-gradient-text,
+  .hero-content > h1,
+  .hero-content > .eyebrow,
+  .hero-content > .hero-lead,
+  .hero-content > .hero-actions,
+  .hero-content > .facts-strip {
+    animation: none;
+  }
+}
+
 .eyebrow {
   font-size: 0.9rem;
   font-weight: 600;
