@@ -348,6 +348,15 @@ a[aria-disabled="true"]:not(.btn) {
 }
 
 /* Hero */
+.hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 20%, rgba(43, 91, 132, 0.12), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 85% 75%, rgba(255, 212, 59, 0.14), transparent 70%),
+    radial-gradient(rgba(43, 91, 132, 0.13) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -370,10 +379,16 @@ a[aria-disabled="true"]:not(.btn) {
 .hero-logo {
   width: min(100%, 300px);
   height: auto;
-  border-radius: 20px;
-  border: 1px solid var(--border);
+  border-radius: 24px;
+  border: 1px solid rgba(43, 91, 132, 0.18);
   background: #ffffff;
-  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.06);
+  box-shadow: 0 22px 50px rgba(43, 91, 132, 0.16), 0 4px 12px rgba(20, 20, 19, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-logo:hover {
+  transform: translateY(-4px) scale(1.015);
+  box-shadow: 0 28px 60px rgba(43, 91, 132, 0.22), 0 6px 16px rgba(20, 20, 19, 0.08);
 }
 
 .eyebrow {
@@ -430,7 +445,14 @@ a[aria-disabled="true"]:not(.btn) {
   padding: 0.3rem 0.85rem;
   border: 1px solid #141413;
   border-radius: 999px;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.65);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.facts-strip li:hover {
+  background: #141413;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* Grids & Cards */
@@ -753,20 +775,80 @@ a[aria-disabled="true"]:not(.btn) {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 1.5rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .section-alt .card {
   background: var(--bg);
 }
 
-.examples {
-  font-size: 0.9rem;
-  margin-top: 0.75rem;
+#topics .card:hover,
+#speak-host .card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(43, 91, 132, 0.35);
+  box-shadow: 0 16px 36px rgba(20, 20, 19, 0.07);
 }
 
-/* Meetup card */
+#topics .examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  margin-top: 0.9rem;
+}
+
+#topics .examples code {
+  border-radius: 999px;
+  padding: 0.2em 0.65em;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-weight: 600;
+}
+
+/* Meetup spotlight card */
 .meetup-card {
-  max-width: 44rem;
+  max-width: 48rem;
+  background: linear-gradient(135deg, #111827 0%, #1e293b 100%) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff;
+  box-shadow: 0 20px 48px rgba(17, 24, 39, 0.18);
+}
+
+.meetup-card h3,
+.meetup-card .meetup-venue {
+  color: #ffffff;
+}
+
+.meetup-card p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.meetup-card .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(90, 200, 250, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+}
+
+.meetup-card .badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+}
+
+.meetup-card .meetup-date {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.meetup-card .btn[aria-disabled="true"] {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .meetup-meta {
@@ -851,6 +933,31 @@ a[aria-disabled="true"]:not(.btn) {
   border-radius: var(--radius);
   padding: 1rem 1.25rem;
   background: var(--bg);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.faq-item[open] {
+  border-color: rgba(43, 91, 132, 0.4);
+  box-shadow: 0 10px 24px rgba(43, 91, 132, 0.08);
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .faq-item summary {

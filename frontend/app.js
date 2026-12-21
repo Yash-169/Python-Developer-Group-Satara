@@ -559,6 +559,77 @@ function initOrganizerFilterNav() {
   });
 }
 
+function initScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.nav-list a[href^="#"]'));
+  if (!navLinks.length || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+
+  const sections = navLinks
+    .map((link) => {
+      const id = link.getAttribute("href")?.slice(1);
+      return id ? document.getElementById(id) : null;
+    })
+    .filter(Boolean);
+
+  if (!sections.length) {
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) {
+          continue;
+        }
+        const activeHref = `#${entry.target.id}`;
+        navLinks.forEach((link) => {
+          if (link.getAttribute("href") === activeHref) {
+            link.setAttribute("data-active", "true");
+          } else {
+            link.removeAttribute("data-active");
+          }
+        });
+      }
+    },
+    { rootMargin: "-35% 0px -50% 0px" }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+function initScrollReveal() {
+  const targets = document.querySelectorAll(".card, .organizer-card, .faq-item");
+  if (!targets.length || typeof IntersectionObserver === "undefined") {
+    return;
+  }
+
+  const reduceMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion) {
+    return;
+  }
+
+  targets.forEach((el) => el.classList.add("reveal"));
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.setAttribute("data-visible", "true");
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.08 }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
 if (typeof document !== "undefined") {
   hydrateCommunity();
   hydrateLinks();
@@ -569,4 +640,6 @@ if (typeof document !== "undefined") {
   initHeaderClickState();
   initOrganizerFilterNav();
   initJoinModal();
+  initScrollSpy();
+  initScrollReveal();
 }
