@@ -207,13 +207,33 @@ function createSocialIcon(pathData) {
   return svg;
 }
 
+let cachedOrganizerLinks = null;
+
 async function loadOrganizerLinks() {
+  if (cachedOrganizerLinks) {
+    return cachedOrganizerLinks;
+  }
   try {
     const mod = await import("./data/organizer-links.js");
-    return mod.organizerLinks || {};
+    cachedOrganizerLinks = mod.organizerLinks || {};
   } catch {
-    return {};
+    cachedOrganizerLinks = {};
   }
+  return cachedOrganizerLinks;
+}
+
+function getMemberCategory(person) {
+  if (person.category) {
+    return String(person.category).toLowerCase();
+  }
+  const role = String(person.role || "").toLowerCase();
+  if (role.includes("lead")) {
+    return "leads";
+  }
+  if (role.includes("core")) {
+    return "core";
+  }
+  return "organizers";
 }
 
 function getInitials(fullName) {
@@ -225,16 +245,28 @@ function getInitials(fullName) {
     .join("");
 }
 
-async function hydrateOrganizers() {
+async function hydrateOrganizers(filter = "all") {
   const container = document.querySelector("[data-organizers]");
   if (!container) {
     return;
   }
 
   const extraLinks = await loadOrganizerLinks();
+  const filtered = organizers.filter(
+    (person) => filter === "all" || getMemberCategory(person) === filter
+  );
+
   container.textContent = "";
 
-  for (const person of organizers) {
+  if (!filtered.length) {
+    const empty = document.createElement("p");
+    empty.className = "org-empty-state";
+    empty.textContent = "No members listed in this category yet.";
+    container.appendChild(empty);
+    return;
+  }
+
+  for (const person of filtered) {
     const card = document.createElement("article");
     card.className = "organizer-card";
 
@@ -469,6 +501,23 @@ function initJoinModal() {
   });
 }
 
+function initOrganizerFilterNav() {
+  const nav = document.querySelector("[data-org-filter-nav]");
+  if (!nav) {
+    return;
+  }
+
+  const options = nav.querySelectorAll("[data-org-filter]");
+  options.forEach((option) => {
+    option.addEventListener("click", () => {
+      options.forEach((item) => item.removeAttribute("data-active"));
+      option.setAttribute("data-active", "true");
+      const filter = option.getAttribute("data-org-filter") || "all";
+      hydrateOrganizers(filter);
+    });
+  });
+}
+
 if (typeof document !== "undefined") {
   hydrateCommunity();
   hydrateLinks();
@@ -477,5 +526,6 @@ if (typeof document !== "undefined") {
   hydrateFaq();
   initMobileNav();
   initHeaderClickState();
+  initOrganizerFilterNav();
   initJoinModal();
 }
